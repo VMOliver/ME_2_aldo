@@ -10,15 +10,16 @@ public class ServiceTestME {
         @Test
         @DisplayName("CT040 Alterar status")
         void ReservarUmExemplarQueEstaEmRestauracao(){
-            //arrange
+            //ARRANGE
             Exemplar exemplar = new Exemplar();
             exemplar.setStatus('5');
 
-            //act
+            //ACT
             boolean resultadoObtido = exemplar.alterarStatus('2');
 
-            //assert
+            //ASSERT
             assertFalse(resultadoObtido);
             assertEquals('5', exemplar.getStatus());
+
         }
     }
