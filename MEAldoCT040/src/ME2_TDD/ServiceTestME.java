@@ -20,4 +20,21 @@ public class ServiceTestME {
             assertFalse(resultadoObtido);
             assertEquals('5', exemplar.getStatus());
         }
+    @Test
+    @DisplayName("CT052 Requalificar exemplar")
+    void requalificarUmExemplarQueEstejaReservado(){
+
+        //ARRANGE
+        Exemplar exemplar = new Exemplar();
+        exemplar.setStatus('2');
+        exemplar.setQtdeEmprestimos(80);
+        int resultadoEsperado = 10;
+
+        //ACT
+        int resultadoObtido = exemplar.requalificarExemplar(10);
+
+        //ASSERT
+        assertEquals(resultadoEsperado, resultadoObtido);
+        assertEquals(10, exemplar.getQtdeEmprestimos());
     }
+}
